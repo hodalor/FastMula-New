@@ -73,9 +73,10 @@
   width: 100%;
   margin: 0 auto;
   justify-content: center;
-  background: transparent;
-  box-shadow: none;
-  padding: 18px 12px 6px;
+  background: linear-gradient(135deg, var(--surface-dark), var(--surface-dark-alt));
+  color: #fff;
+  box-shadow: 0 12px 28px var(--theme-bg-shadow);
+  padding: 14px 12px;
 }
 
 .app-shell-auth {
@@ -113,6 +114,7 @@
   margin: 0;
   font-size: 16px;
   line-height: 1.1;
+  color: #fff;
 }
 
 .hero-copy {
@@ -561,7 +563,7 @@
     padding: 18px 12px 72px;
     border-radius: 34px;
     border: 1px solid rgba(203, 213, 225, 0.9);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 247, 237, 0.98));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 245, 251, 0.98));
     box-shadow:
       0 30px 80px rgba(15, 23, 42, 0.16),
       0 10px 24px rgba(15, 23, 42, 0.08);
@@ -768,7 +770,7 @@
 }
 
 .light-kicker {
-  color: #fed7aa;
+  color: #ddd6fe;
 }
 
 .blue-card {
@@ -900,7 +902,7 @@
 .upload-guide-card {
   border-radius: 26px;
   padding: 18px;
-  background: linear-gradient(180deg, #fff7ed, #fffdf8);
+  background: linear-gradient(180deg, #f5f3ff, #faf8ff);
   border: 1px solid var(--accent-soft-strong);
 }
 
@@ -1346,8 +1348,8 @@
 }
 
 .loan-lock-card-review {
-  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 58%);
-  border-color: #fed7aa;
+  background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 58%);
+  border-color: var(--accent-soft-strong);
 }
 
 .loan-lock-card-review h2 {
@@ -2056,12 +2058,12 @@
   min-height: 132px;
   width: 100%;
   text-align: center;
-  border: 0;
+  border: 1px solid var(--accent-soft-strong);
   border-radius: 22px;
   background: #fff;
   padding: 18px 12px;
   cursor: pointer;
-  box-shadow: 0 10px 24px rgba(109, 40, 217, 0.1);
+  box-shadow: 0 10px 24px rgba(109, 40, 217, 0.12);
 }
 
 .channel-choice-icon {

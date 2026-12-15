@@ -22,6 +22,8 @@ yarn-error.log*
 **/*.jks
 **/*.keystore
 admin/public/aseets/plugins/pdfmake/pdfmake.js
+**/google-services.json
+**/GoogleService-Info.plist
 
 mobile/.idea/
 mobile/.dart_tool/

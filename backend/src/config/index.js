@@ -31,7 +31,7 @@ module.exports = {
 
   //reduse expiry time
   jwt: {
-    secret: "djkfsnf63",
-    expiresIn: "365d",
+    secret: process.env.JWT_SECRET || "",
+    expiresIn: process.env.JWT_EXPIRES_IN || "365d",
   },
 };

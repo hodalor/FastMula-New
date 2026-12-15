@@ -657,7 +657,7 @@ export default function CompanyWorkspace() {
                           <span
                             className="hr-pill"
                             style={{
-                              background: employee.status === "onboarded" ? "#ecfdf5" : "#fff7ed",
+                              background: employee.status === "onboarded" ? "#ecfdf5" : "#f5f3ff",
                             }}
                           >
                             {employee.status === "onboarded" ? "In app" : "Loaded"}

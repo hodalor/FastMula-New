@@ -1,6 +1,6 @@
 const stringCrypto = require("string-crypto");
 
-const password = "hvfmrh8jhk";
+const password = process.env.ENCRYPT_SECRET || "";
 
 // initialization of string crypto
 const { encryptString, decryptString } = new stringCrypto();

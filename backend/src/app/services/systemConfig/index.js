@@ -236,12 +236,12 @@ const DEFAULT_PORTAL_CONTENT = {
 const DEFAULT_AUTH_VERIFICATION = {
   otpMode: "demo",
   firebaseWebConfig: {
-    apiKey: "AIzaSyC8jJstpNICe6CFWODCZvZ7gU7NHgQIZyo",
-    authDomain: "loan-d61b8.firebaseapp.com",
-    projectId: "loan-d61b8",
-    storageBucket: "loan-d61b8.firebasestorage.app",
-    messagingSenderId: "684116041224",
-    appId: "1:684116041224:web:b399f294c6d1f3b82e7bbd",
+    apiKey: process.env.FIREBASE_WEB_API_KEY || "",
+    authDomain: process.env.FIREBASE_AUTH_DOMAIN || "",
+    projectId: process.env.FIREBASE_PROJECT_ID || "",
+    storageBucket: process.env.FIREBASE_STORAGE_BUCKET || "",
+    messagingSenderId: process.env.FIREBASE_MESSAGING_SENDER_ID || "",
+    appId: process.env.FIREBASE_WEB_APP_ID || "",
   },
 };
 const DEFAULT_CONFIG = {

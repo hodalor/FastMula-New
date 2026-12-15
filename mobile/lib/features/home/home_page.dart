@@ -5901,9 +5901,10 @@ class _ProductTile extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: AppTheme.accentSoft.withOpacity(0.95)),
             boxShadow: [
               BoxShadow(
-                color: AppTheme.accent.withOpacity(0.12),
+                color: AppTheme.accent.withOpacity(0.14),
                 blurRadius: 18,
                 offset: const Offset(0, 8),
               ),
