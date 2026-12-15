@@ -1,4 +1,4 @@
-package com.speedcash.mobile
+package com.fastmula.loans
 
 import android.os.Bundle
 import androidx.core.view.WindowCompat

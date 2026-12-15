@@ -52,17 +52,17 @@ router.patch(
 
       const idFront = req.files?.idFrontImage?.[0]
         ? await resolveUploadedFileUrl(req, req.files.idFrontImage[0], "identity/front", {
-            requireSupabase: true,
+            requireCloudStorage: true,
           })
         : user.IDinfo.idFront;
       const idBack = req.files?.idBackImage?.[0]
         ? await resolveUploadedFileUrl(req, req.files.idBackImage[0], "identity/back", {
-            requireSupabase: true,
+            requireCloudStorage: true,
           })
         : user.IDinfo.idBack;
       const livePhoto = req.files?.livePhotoImage?.[0]
         ? await resolveUploadedFileUrl(req, req.files.livePhotoImage[0], "identity/selfie", {
-            requireSupabase: true,
+            requireCloudStorage: true,
           })
         : user.userImage;
       const gCardNumber = String(

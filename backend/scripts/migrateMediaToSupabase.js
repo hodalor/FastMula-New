@@ -9,9 +9,9 @@ const User = require("../src/app/models/users");
 const Loans = require("../src/app/models/loans");
 const SystemConfig = require("../src/app/models/systemConfig");
 const {
-  isSupabaseStorageEnabled,
-  uploadBufferToSupabase,
-  uploadLocalFilePathToSupabase,
+  isCloudStorageEnabled,
+  uploadBufferToCloud,
+  uploadLocalFilePathToCloud,
 } = require("../src/libs/mediaStorage");
 
 const args = process.argv.slice(2);
@@ -142,7 +142,7 @@ const migrateMediaField = async ({
     let uploadedUrl = "";
 
     if (hasLocalFile) {
-      uploadedUrl = await uploadLocalFilePathToSupabase({
+      uploadedUrl = await uploadLocalFilePathToCloud({
         filePath: localFilePath,
         originalName: filename,
         mimetype: getMimeTypeFromFilename(filename),
@@ -150,7 +150,7 @@ const migrateMediaField = async ({
       });
     } else {
       const remoteAsset = await fetchRemoteUploadAsset(currentValue);
-      uploadedUrl = await uploadBufferToSupabase({
+      uploadedUrl = await uploadBufferToCloud({
         buffer: remoteAsset.buffer,
         filename,
         originalName: remoteAsset.originalName,
@@ -342,8 +342,8 @@ const withLimit = (query) =>
   perCollectionLimit > 0 ? query.limit(perCollectionLimit) : query;
 
 async function runMigration() {
-  if (!isSupabaseStorageEnabled()) {
-    throw new Error("Supabase storage is not configured. Set backend Supabase env values first.");
+  if (!isCloudStorageEnabled()) {
+    throw new Error("Google Cloud Storage is not configured. Set GCS_BUCKET or FIREBASE_STORAGE_BUCKET first.");
   }
 
   if (!fs.existsSync(uploadDir) && !configuredBackendBaseUrl) {
@@ -354,8 +354,8 @@ async function runMigration() {
 
   console.log(
     shouldApply
-      ? "Running APPLY migration from local /upload files to Supabase."
-      : "Running DRY RUN migration from local /upload files to Supabase."
+      ? "Running APPLY migration from local /upload files to Google Cloud Storage."
+      : "Running DRY RUN migration from local /upload files to Google Cloud Storage."
   );
   if (perCollectionLimit > 0) {
     console.log(`Per-collection limit: ${perCollectionLimit}`);

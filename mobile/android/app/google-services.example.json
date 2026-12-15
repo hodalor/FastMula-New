@@ -1,15 +1,15 @@
 {
   "project_info": {
     "project_number": "",
-    "project_id": "",
-    "storage_bucket": ""
+    "project_id": "fastmula",
+    "storage_bucket": "fastmula.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
         "mobilesdk_app_id": "",
         "android_client_info": {
-          "package_name": "com.speedcash.customer"
+          "package_name": "com.fastmula.loans"
         }
       },
       "oauth_client": [],

@@ -7,3 +7,6 @@
 *.map
 project.log
 /chief-data
+gcs-key.json
+*-sa.json
+upload/

@@ -1975,7 +1975,7 @@ export default function SystemConfig() {
                         onChange={(e) =>
                           updateFirebaseWebConfigField("projectId", e.target.value)
                         }
-                        placeholder="loan-d61b8"
+                        placeholder="fastmula"
                       />
                     </div>
                     <div>
@@ -2013,7 +2013,7 @@ export default function SystemConfig() {
                         onChange={(e) =>
                           updateFirebaseWebConfigField("storageBucket", e.target.value)
                         }
-                        placeholder="loan-d61b8.firebasestorage.app"
+                        placeholder="fastmula.firebasestorage.app"
                       />
                     </div>
                   </div>

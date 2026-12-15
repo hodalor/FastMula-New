@@ -606,11 +606,14 @@ io.on("connection", (socket) => {
   });
 });
 
-const PORT = config.server.port;
+app.get("/health", (_req, res) => {
+  res.status(200).json({ ok: true, service: "fastmula-api" });
+});
+
+const PORT = Number(process.env.PORT || config.server.port || 8080);
 
 const startServer = async () => {
-  await connectDB();
-  httpServer.listen(PORT, () => {
+  httpServer.listen(PORT, "0.0.0.0", () => {
     console.log(`server running on port ${PORT}`);
     logSystemEvent({
       level: "info",
@@ -624,6 +627,7 @@ const startServer = async () => {
       },
     });
   });
+  await connectDB();
 };
 
 startServer();

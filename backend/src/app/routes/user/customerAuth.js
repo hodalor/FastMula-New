@@ -3727,17 +3727,17 @@ router.post(
       const files = {
         frontPhoto: req.files?.frontPhoto?.[0]
           ? await resolveUploadedFileUrl(req, req.files.frontPhoto[0], "identity/front", {
-              requireSupabase: true,
+              requireCloudStorage: true,
             })
           : "",
         backPhoto: req.files?.backPhoto?.[0]
           ? await resolveUploadedFileUrl(req, req.files.backPhoto[0], "identity/back", {
-              requireSupabase: true,
+              requireCloudStorage: true,
             })
           : "",
         selfiePhoto: req.files?.selfiePhoto?.[0]
           ? await resolveUploadedFileUrl(req, req.files.selfiePhoto[0], "identity/selfie", {
-              requireSupabase: true,
+              requireCloudStorage: true,
             })
           : "",
       };
