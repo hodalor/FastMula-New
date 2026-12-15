@@ -85,6 +85,10 @@
   padding-top: 8px;
 }
 
+.hero-panel-auth .brand-inline {
+  justify-content: center;
+}
+
 .brand-inline {
   display: flex;
   align-items: center;
@@ -107,7 +111,13 @@
 .brand-mark-image {
   object-fit: cover;
   background: var(--surface);
-  padding: 4px;
+  padding: 0;
+}
+
+.brand-mark-auth {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
 }
 
 .hero-panel h1 {
@@ -122,6 +132,13 @@
   color: #d8e0ec;
   font-size: 10px;
   line-height: 1.3;
+}
+
+.install-banner-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  object-fit: cover;
 }
 
 .install-banner {

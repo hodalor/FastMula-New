@@ -151,12 +151,17 @@ export default function InstallAppPrompt() {
       <div className="fixed inset-x-4 bottom-4 z-[1200] mx-auto w-auto max-w-[320px] sm:left-auto sm:right-4 sm:top-4 sm:bottom-auto sm:mx-0 sm:w-full sm:max-w-sm">
         <div className="rounded-[22px] border border-emerald-200 bg-white/95 p-3 shadow-[0_20px_48px_rgba(15,23,42,0.18)] backdrop-blur sm:rounded-[24px] sm:p-4 sm:shadow-[0_24px_60px_rgba(15,23,42,0.2)]">
           <div className="flex items-start justify-between gap-3">
+            <img
+              src={`${process.env.PUBLIC_URL}/fastmula-icon.png`}
+              alt=""
+              className="h-10 w-10 shrink-0 rounded-xl object-cover"
+            />
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-700">
                 Install App
               </p>
               <h3 className="mt-1 text-sm font-semibold text-slate-900 sm:text-base">
-                FastMula Admin
+                Admin
               </h3>
               <p className="mt-1 text-xs text-slate-600 sm:text-sm">
                 Add the admin app to this device for faster access.

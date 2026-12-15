@@ -20,7 +20,7 @@ const configuredCustomerApiBase =
 
 const customerApiBase = normalizeCustomerApiBase(
   configuredCustomerApiBase ||
-    (isLocalHost() ? "http://localhost:9000/users" : "https://loan-htqt.onrender.com/users")
+    (isLocalHost() ? "http://localhost:9000/users" : "https://fastmula-941765925323.europe-west1.run.app/users")
 );
 
 const apiBaseUrl = trimTrailingSlash(customerApiBase.replace(/\/users$/i, ""));

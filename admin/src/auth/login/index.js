@@ -23,15 +23,12 @@ export default function Login() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#4c1d95] via-[#5b21b6] to-[#7c3aed] px-3 py-6 sm:px-4 sm:py-10">
       <div className="w-full max-w-sm rounded-[24px] border border-violet-100 bg-white p-4 shadow-[0_30px_80px_rgba(15,23,42,0.35)] sm:p-6 md:max-w-md md:p-7">
-        <div className="mb-5 flex flex-col items-center justify-center gap-3 text-center sm:mb-6 sm:flex-row">
+        <div className="mb-5 flex flex-col items-center justify-center text-center sm:mb-6">
           <img
             src={`${process.env.PUBLIC_URL}/fastmula-icon.png`}
-            alt="FastMula"
-            className="h-12 w-12 rounded-2xl object-cover sm:h-12 sm:w-12"
+            alt=""
+            className="h-16 w-16 rounded-[22px] object-cover sm:h-20 sm:w-20"
           />
-          <h2 className="text-center text-[24px] font-semibold leading-tight text-[#122033] sm:text-[28px] sm:leading-none">
-            FastMula
-          </h2>
         </div>
 
         <form

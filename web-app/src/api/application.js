@@ -8,7 +8,7 @@ const normalizeCustomerApiBase = (value = "") => {
   const trimmed = trimTrailingSlash(value);
   return /\/users$/i.test(trimmed) ? trimmed : `${trimmed}/users`;
 };
-const hostedCustomerApiBase = "https://loan-htqt.onrender.com/users";
+const hostedCustomerApiBase = "https://fastmula-941765925323.europe-west1.run.app/users";
 const configuredCustomerApiBase =
   process.env.REACT_APP_CUSTOMER_AUTH_BASEURL ||
   process.env.REACT_APP_API_BASE_URL ||

@@ -2426,20 +2426,24 @@ function App() {
           className={`hero-panel ${screen === "portal" ? "hero-panel-wide" : "hero-panel-auth"}`}
         >
           <div className="brand-inline">
-            {brandLogoUrl && !brandLogoLoadFailed ? (
-              <img
-                src={brandLogoUrl}
-                alt={brandName}
-                className="brand-mark brand-mark-image"
-                onError={() => setBrandLogoLoadFailed(true)}
-              />
-            ) : (
-              <div className="brand-mark">{brandName.slice(0, 1).toUpperCase()}</div>
-            )}
-            <div>
-              <h1>{brandName}</h1>
-              {brandTagline ? <p className="hero-copy">{brandTagline}</p> : null}
-            </div>
+            <img
+              src={
+                brandLogoUrl && !brandLogoLoadFailed
+                  ? brandLogoUrl
+                  : `${process.env.PUBLIC_URL}/fastmula-icon.png`
+              }
+              alt=""
+              className={`brand-mark brand-mark-image${
+                screen !== "portal" ? " brand-mark-auth" : ""
+              }`}
+              onError={() => setBrandLogoLoadFailed(true)}
+            />
+            {screen === "portal" ? (
+              <div>
+                <h1>{brandName}</h1>
+                {brandTagline ? <p className="hero-copy">{brandTagline}</p> : null}
+              </div>
+            ) : null}
           </div>
         </header>
 

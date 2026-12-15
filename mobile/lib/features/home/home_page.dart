@@ -3053,7 +3053,8 @@ class _HomePageState extends State<HomePage> {
         _HeroCard(
           logoUrl: _portalLogoUrl,
           title: '${_portalContent['appName'] ?? 'FastMula'}',
-          centered: _authScreen == 'channel',
+          showTitle: false,
+          centered: true,
         ),
         const SizedBox(height: 16),
         if (_authScreen == 'channel') ...[
@@ -4716,6 +4717,7 @@ class _HeroCard extends StatelessWidget {
     required this.title,
     this.subtitle = '',
     this.showLogo = true,
+    this.showTitle = true,
     this.compact = false,
     this.centered = false,
   });
@@ -4724,11 +4726,13 @@ class _HeroCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final bool showLogo;
+  final bool showTitle;
   final bool compact;
   final bool centered;
 
   @override
   Widget build(BuildContext context) {
+    final logoSize = showTitle ? 56.0 : 88.0;
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(compact ? 16 : 20),
@@ -4758,35 +4762,37 @@ class _HeroCard extends StatelessWidget {
             _BrandLogo(
               logoUrl: logoUrl,
               title: title,
+              size: logoSize,
             ),
-            const SizedBox(width: 14),
+            if (showTitle) const SizedBox(width: 14),
           ],
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: compact ? 20 : 24,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                if (subtitle.trim().isNotEmpty) ...[
-                  const SizedBox(height: 6),
+          if (showTitle)
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   Text(
-                    subtitle,
-                    style: const TextStyle(
-                      color: Colors.white70,
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: compact ? 20 : 24,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
+                  if (subtitle.trim().isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      subtitle,
+                      style: const TextStyle(
+                        color: Colors.white70,
+                      ),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
         ],
       ),
     );
@@ -4797,58 +4803,55 @@ class _BrandLogo extends StatelessWidget {
   const _BrandLogo({
     required this.logoUrl,
     required this.title,
+    this.size = 56,
   });
 
   final String logoUrl;
   final String title;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
     if (logoUrl.trim().isNotEmpty) {
       final pixelRatio = MediaQuery.devicePixelRatioOf(context);
       return ClipRRect(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(size * 0.28),
         child: Image.network(
           logoUrl.trim(),
-          width: 56,
-          height: 56,
-          cacheWidth: (56 * pixelRatio).round(),
-          cacheHeight: (56 * pixelRatio).round(),
+          width: size,
+          height: size,
+          cacheWidth: (size * pixelRatio).round(),
+          cacheHeight: (size * pixelRatio).round(),
           fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => _BrandLogoFallback(title: title),
+          errorBuilder: (_, __, ___) => _AssetLogo(size: size),
         ),
       );
     }
 
-    return _BrandLogoFallback(title: title);
+    return _AssetLogo(size: size);
   }
 }
 
-class _BrandLogoFallback extends StatelessWidget {
-  const _BrandLogoFallback({
-    required this.title,
+class _AssetLogo extends StatelessWidget {
+  const _AssetLogo({
+    required this.size,
   });
 
-  final String title;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
-    final letter = title.trim().isEmpty ? 'F' : title.trim()[0].toUpperCase();
-
-    return Container(
-      width: 56,
-      height: 56,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppTheme.accent,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Text(
-        letter,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 28,
-          fontWeight: FontWeight.w800,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(size * 0.28),
+      child: Image.asset(
+        'assets/fastmula-icon.png',
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => Container(
+          width: size,
+          height: size,
+          color: AppTheme.accent,
         ),
       ),
     );

@@ -440,7 +440,7 @@ export default function CompanyWorkspace() {
       <div className="hr-shell hr-login">
         <form className="hr-login-card" onSubmit={handleLogin}>
           <div className="hr-brand">
-            <span>F</span> FastMula
+            <img src={`${process.env.PUBLIC_URL}/fastmula-icon.png`} alt="" />
           </div>
           <h1>HR login</h1>
           {message && (tone === "error" || tone === "success") ? (

@@ -149,9 +149,14 @@ export default function InstallAppPrompt() {
   return (
     <>
       <section className="install-banner">
+        <img
+          src={`${process.env.PUBLIC_URL}/fastmula-icon.png`}
+          alt=""
+          className="install-banner-logo"
+        />
         <div>
           <p className="install-banner-kicker">Install App</p>
-          <h2>Install FastMula</h2>
+          <h2>Install app</h2>
           <p className="install-banner-copy">
             Add this app to your phone or computer for faster access.
           </p>

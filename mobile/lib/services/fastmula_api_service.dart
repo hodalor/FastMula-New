@@ -11,7 +11,7 @@ class FastMulaApiService {
   FastMulaApiService({http.Client? client}) : _client = client ?? http.Client();
 
   static const String _defaultHostedCustomerApiBase =
-      'https://loan-htqt.onrender.com/users';
+      'https://fastmula-941765925323.europe-west1.run.app/users';
   final http.Client _client;
   String? _resolvedBaseUrl;
 
