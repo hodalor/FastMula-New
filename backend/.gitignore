@@ -1,0 +1,9 @@
+/node_modules
+.env
+.env.*
+!.env.example
+.yarn/
+/yarn
+*.map
+project.log
+/chief-data

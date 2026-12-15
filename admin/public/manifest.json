@@ -1,0 +1,19 @@
+{
+  "short_name": "FastMula",
+  "name": "FastMula Admin",
+  "description": "FastMula admin dashboard for loan operations, collections, and reporting.",
+  "id": ".",
+  "icons": [
+    {
+      "src": "fastmula-icon.png",
+      "type": "image/png",
+      "sizes": "244x244",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "theme_color": "#6d28d9",
+  "background_color": "#ffffff"
+}

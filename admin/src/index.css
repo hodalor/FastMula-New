@@ -1,0 +1,374 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --admin-bg: #f7f5fb;
+    --admin-surface: #ffffff;
+    --admin-surface-soft: #f5f3ff;
+    --admin-surface-dark: #4c1d95;
+    --admin-surface-dark-alt: #5b21b6;
+    --admin-text: #1e1b4b;
+    --admin-text-soft: #5b5675;
+    --admin-text-muted: #7c7693;
+    --admin-border: #e8e4f2;
+    --admin-border-soft: #f3f0fa;
+    --admin-accent: #6d28d9;
+    --admin-accent-strong: #5b21b6;
+    --admin-accent-soft: #f3e8ff;
+    --admin-accent-soft-strong: #e9d5ff;
+    --admin-accent-ink: #5b21b6;
+    --admin-dark-soft: #efeaf8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    background: var(--admin-bg);
+    color: var(--admin-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .app-panel {
+    @apply rounded-2xl border bg-white shadow-soft;
+    border-color: var(--admin-border);
+  }
+
+  .app-panel-header {
+    @apply flex flex-col gap-2 border-b px-6 py-5 md:flex-row md:items-center md:justify-between;
+    border-color: var(--admin-border-soft);
+  }
+
+  .app-panel-body {
+    @apply px-6 py-5;
+  }
+
+  .app-input {
+    @apply h-11 w-full rounded-xl border bg-white px-4 text-sm outline-none transition focus:ring-4;
+    border-color: var(--admin-border);
+    color: var(--admin-text);
+    --tw-ring-color: rgba(109, 40, 217, 0.14);
+  }
+
+  .app-select {
+    @apply app-input appearance-none pr-10;
+  }
+
+  .app-label {
+    @apply mb-2 block text-sm font-medium;
+    color: var(--admin-text-soft);
+  }
+
+  .app-btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60;
+    background: linear-gradient(135deg, var(--admin-accent), var(--admin-accent-strong));
+    box-shadow: 0 16px 32px rgba(91, 33, 182, 0.18);
+  }
+
+  .app-btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border bg-white px-4 py-2.5 text-sm font-semibold transition;
+    border-color: var(--admin-border);
+    color: var(--admin-surface-dark-alt);
+  }
+
+  .app-chip {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+    background: var(--admin-accent-soft);
+    color: var(--admin-accent-ink);
+  }
+}
+
+.container,
+.container-fluid {
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.content {
+  width: 100%;
+}
+
+.card {
+  border: 1px solid var(--admin-border) !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 14px 42px rgba(15, 23, 42, 0.08) !important;
+  overflow: hidden;
+}
+
+.card-header,
+.card-body,
+.card-footer {
+  background: var(--admin-surface) !important;
+  border-color: var(--admin-border-soft) !important;
+}
+
+.card-body,
+.card-header,
+.card-footer {
+  padding: 1.5rem !important;
+}
+
+.btn {
+  border-radius: 0.9rem !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  padding: 0.7rem 1rem !important;
+  box-shadow: none !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--admin-accent), var(--admin-accent-strong)) !important;
+  border-color: var(--admin-accent-strong) !important;
+  box-shadow: 0 14px 28px rgba(91, 33, 182, 0.18) !important;
+}
+
+.btn-default {
+  background: #ffffff !important;
+  border-color: var(--admin-border) !important;
+  color: var(--admin-surface-dark-alt) !important;
+}
+
+.form-control {
+  height: 2.75rem !important;
+  border-radius: 0.9rem !important;
+  border: 1px solid var(--admin-border) !important;
+  background: #ffffff !important;
+  color: var(--admin-text) !important;
+  font-size: 0.875rem !important;
+  box-shadow: none !important;
+}
+
+.form-control:focus {
+  border-color: var(--admin-accent) !important;
+  box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.14) !important;
+}
+
+.label {
+  margin-bottom: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--admin-text-soft);
+}
+
+.MuiDataGrid-root {
+  border: 0 !important;
+  font-size: 0.875rem !important;
+  color: var(--admin-text) !important;
+}
+
+.MuiDataGrid-columnHeaders {
+  background: linear-gradient(180deg, #fff7ed, #ffffff) !important;
+  border-bottom: 1px solid var(--admin-border) !important;
+}
+
+.MuiDataGrid-columnHeaderTitle {
+  font-weight: 700 !important;
+  color: var(--admin-surface-dark-alt) !important;
+}
+
+.MuiDataGrid-cell {
+  border-color: var(--admin-border-soft) !important;
+}
+
+.MuiDataGrid-row:hover {
+  background: #fff7ed !important;
+}
+
+.MuiFormControl-root .MuiOutlinedInput-root {
+  min-height: 2.75rem;
+  border-radius: 0.9rem;
+  background: #ffffff;
+}
+
+.MuiFormControl-root .MuiInputLabel-root {
+  font-size: 0.88rem;
+  color: var(--admin-text-soft);
+}
+
+.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+  background-color: var(--admin-accent) !important;
+}
+
+.MuiCheckbox-root.Mui-checked,
+.MuiRadio-root.Mui-checked {
+  color: var(--admin-accent) !important;
+}
+
+.app-range-picker.react-daterange-picker {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.app-range-picker .react-daterange-picker__wrapper {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--admin-border);
+  background: #ffffff;
+  padding: 0 0.75rem;
+  overflow: hidden;
+}
+
+.app-range-picker .react-daterange-picker__inputGroup {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  overflow: hidden;
+  font-size: 0.875rem;
+  color: var(--admin-text);
+}
+
+.app-range-picker .react-daterange-picker__inputGroup__input,
+.app-range-picker .react-daterange-picker__inputGroup__divider,
+.app-range-picker .react-daterange-picker__inputGroup__leadingZero {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.app-range-picker .react-daterange-picker__range-divider,
+.app-range-picker .react-daterange-picker__calendar-button,
+.app-range-picker .react-daterange-picker__clear-button {
+  flex-shrink: 0;
+}
+
+.app-range-picker .react-daterange-picker__calendar {
+  width: min(100vw - 2rem, 350px) !important;
+  max-width: 100%;
+}
+
+.app-range-picker .react-daterange-picker__button {
+  color: var(--admin-text-muted);
+}
+
+.app-range-picker .react-calendar {
+  border: 1px solid var(--admin-border);
+  border-radius: 1rem;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.14);
+}
+
+.app-btn-primary:hover,
+.btn-primary:hover {
+  filter: brightness(0.98);
+}
+
+.app-btn-secondary:hover,
+.btn-default:hover {
+  background: #fff7ed !important;
+  border-color: var(--admin-accent-soft-strong) !important;
+  color: var(--admin-accent-ink) !important;
+}
+
+.table {
+  color: var(--admin-text);
+}
+
+.table thead th {
+  border-bottom-color: var(--admin-border) !important;
+  background: linear-gradient(180deg, #fff7ed, #ffffff);
+  color: var(--admin-surface-dark-alt);
+  font-weight: 700;
+}
+
+.table td,
+.table th {
+  border-top-color: var(--admin-border-soft) !important;
+}
+
+.table-hover tbody tr:hover {
+  background: #fff7ed !important;
+}
+
+.nav-tabs {
+  border-bottom-color: var(--admin-border) !important;
+}
+
+.nav-tabs .nav-link,
+.nav-pills .nav-link {
+  border-radius: 0.9rem !important;
+  color: var(--admin-text-soft);
+  font-weight: 600;
+}
+
+.nav-tabs .nav-link:hover,
+.nav-pills .nav-link:hover {
+  background: #fff7ed;
+  color: var(--admin-accent-ink);
+}
+
+.nav-tabs .nav-link.active,
+.nav-pills .nav-link.active {
+  background: linear-gradient(135deg, var(--admin-accent), var(--admin-accent-strong)) !important;
+  border-color: var(--admin-accent-strong) !important;
+  color: #ffffff !important;
+}
+
+.pagination .page-link {
+  border-radius: 0.8rem !important;
+  border-color: var(--admin-border) !important;
+  color: var(--admin-surface-dark-alt) !important;
+}
+
+.pagination .page-item.active .page-link {
+  background: linear-gradient(135deg, var(--admin-accent), var(--admin-accent-strong)) !important;
+  border-color: var(--admin-accent-strong) !important;
+  color: #ffffff !important;
+}
+
+.dropdown-menu,
+.modal-content {
+  border: 1px solid var(--admin-border) !important;
+  border-radius: 1.25rem !important;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.14) !important;
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--admin-border-soft) !important;
+}
+
+.dropdown-item {
+  color: var(--admin-text-soft) !important;
+  border-radius: 0.75rem;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background: #fff7ed !important;
+  color: var(--admin-accent-ink) !important;
+}
+
+.badge-primary,
+.badge-info {
+  background: var(--admin-dark-soft) !important;
+  color: var(--admin-surface-dark-alt) !important;
+}
+
+.badge-warning {
+  background: var(--admin-accent-soft) !important;
+  color: var(--admin-accent-ink) !important;
+}
