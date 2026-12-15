@@ -3,9 +3,11 @@ const config = require("./index");
 const mongoose = require("mongoose");
 const { logSystemEvent } = require("../libs/logger");
 
-const connectDB = async () => {
+const connectDB = async (attempt = 1) => {
   try {
-    const conn = await mongoose.connect(config.database, {});
+    const conn = await mongoose.connect(config.database, {
+      serverSelectionTimeoutMS: 8000,
+    });
     console.log(
       `Connected to the DB: ${conn.connection.name} on ${conn.connection.host}`
     );
@@ -23,7 +25,7 @@ const connectDB = async () => {
     });
     return conn;
   } catch (error) {
-    console.error(`mongodb error${error}`)
+    console.error(`mongodb error${error}`);
     await logSystemEvent({
       level: "fatal",
       category: "server",
@@ -35,7 +37,11 @@ const connectDB = async () => {
         stack: error.stack || "",
       },
     });
-    process.exit(1);
+
+    const delayMs = Math.min(30000, 2000 * attempt);
+    console.error(`Retrying MongoDB connection in ${delayMs}ms`);
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
+    return connectDB(attempt + 1);
   }
 };
 module.exports = connectDB;

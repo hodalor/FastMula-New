@@ -10,10 +10,53 @@ const config = require("./config/index");
 const connectDB = require("./config/db");
 const log = require("simple-node-logger").createSimpleFileLogger("project.log");
 
+const DEFAULT_CORS_ORIGINS = [
+  "http://localhost:3000",
+  "http://localhost:3001",
+  "https://fastmula.netlify.app",
+  "https://loanadmin.netlify.app",
+];
+
+const normalizeOrigin = (value = "") => {
+  const trimmed = String(value || "").trim().replace(/\/+$/, "");
+  if (!trimmed || trimmed === "*") return trimmed;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (
+    trimmed.startsWith("localhost") ||
+    trimmed.startsWith("127.0.0.1")
+  ) {
+    return `http://${trimmed}`;
+  }
+  return `https://${trimmed}`;
+};
+
+const allowedOrigins = [
+  ...new Set(
+    `${process.env.CORS_ORIGIN || ""}`
+      .split(/[,\s]+/)
+      .concat(DEFAULT_CORS_ORIGINS)
+      .map(normalizeOrigin)
+      .filter(Boolean)
+  ),
+];
+
 const corsOptions = {
-  origin: "*",
-  credentials: true, //access-control-allow-credentials:true
-  // optionSuccessStatus: 200,
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes("*") || allowedOrigins.includes(origin)) {
+      callback(null, true);
+      return;
+    }
+    callback(null, false);
+  },
+  credentials: true,
+  methods: "GET,HEAD,OPTIONS,PUT,PATCH,POST,DELETE",
+  allowedHeaders: [
+    "Content-Type",
+    "Authorization",
+    "X-Requested-With",
+    "X-ACCESS_TOKEN",
+    "Origin",
+  ],
 };
 
 const captureRawBody = (req, _res, buffer) => {
@@ -22,11 +65,13 @@ const captureRawBody = (req, _res, buffer) => {
   }
 };
 
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
+
 //middleware
 app.use(express.json({ limit: "50mb", verify: captureRawBody }));
 app.use(bodyParser.json({ verify: captureRawBody }));
 app.use(bodyParser.urlencoded({ extended: true, limit: "50mb" }));
-app.use(cors());
 
 const io = new Server(httpServer, {
   cors: {
@@ -43,7 +88,7 @@ const io = new Server(httpServer, {
     ],
     credentials: false,
     methods: "GET,HEAD,OPTIONS,PUT,PATCH,POST,DELETE",
-    origin: "*",
+    origin: allowedOrigins.includes("*") ? "*" : allowedOrigins,
     //  [
     //   // "http://macog.local:5001",
     //   "http://localhost:3000",

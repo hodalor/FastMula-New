@@ -1,5 +1,12 @@
 require("dotenv").config();
 
+const sanitizeMongoUri = (value = "") =>
+  String(value || "")
+    .trim()
+    .replace(/^MONGODB_URI=/i, "")
+    .replace(/^MONGO_URI=/i, "")
+    .trim();
+
 module.exports = {
   baseUrl: process.env.BASE_URL || process.env.BACKEND_BASE_URL || "",
   merchantId: process.env.MERCHANT_ID,
@@ -24,7 +31,7 @@ module.exports = {
   bridgeCallbackUrl: process.env.BRIDGE_CALLBACK_URL,
   bridgeCurrencyCode: process.env.BRIDGE_CURRENCY_CODE || "GHS",
   bridgeCurrencyValue: process.env.BRIDGE_CURRENCY_VALUE || "1",
-  database: process.env.MONGO_URI,
+  database: sanitizeMongoUri(process.env.MONGO_URI || process.env.MONGODB_URI),
   server: {
     port: process.env.PORT,
   },
