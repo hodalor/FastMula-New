@@ -1,0 +1,15 @@
+.git
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+**/.yarn
+**/*.map
+**/.DS_Store
+admin
+mobile
+web-app
+backend/upload
+backend/*.log
+backend/project.log
+backend/chief-data
