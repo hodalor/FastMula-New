@@ -40,6 +40,16 @@ const allowedOrigins = [
   ),
 ];
 
+const corsAllowedHeaders = [
+  "Accept",
+  "Authorization",
+  "Content-Type",
+  "Origin",
+  "X-Requested-With",
+  "X-ACCESS_TOKEN",
+  "x-company-staff-id",
+];
+
 const corsOptions = {
   origin(origin, callback) {
     if (!origin || allowedOrigins.includes("*") || allowedOrigins.includes(origin)) {
@@ -50,13 +60,7 @@ const corsOptions = {
   },
   credentials: true,
   methods: "GET,HEAD,OPTIONS,PUT,PATCH,POST,DELETE",
-  allowedHeaders: [
-    "Content-Type",
-    "Authorization",
-    "X-Requested-With",
-    "X-ACCESS_TOKEN",
-    "Origin",
-  ],
+  allowedHeaders: corsAllowedHeaders,
 };
 
 const captureRawBody = (req, _res, buffer) => {
@@ -76,12 +80,8 @@ app.use(bodyParser.urlencoded({ extended: true, limit: "50mb" }));
 const io = new Server(httpServer, {
   cors: {
     allowedHeaders: [
-      "X-ACCESS_TOKEN",
+      ...corsAllowedHeaders,
       "Access-Control-Allow-Origin",
-      "Authorization",
-      "Origin",
-      "x-requested-with",
-      "Content-Type",
       "Content-Range",
       "Content-Disposition",
       "Content-Description",

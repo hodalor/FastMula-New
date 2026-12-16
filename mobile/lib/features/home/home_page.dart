@@ -4761,7 +4761,6 @@ class _HeroCard extends StatelessWidget {
           if (showLogo) ...[
             _BrandLogo(
               logoUrl: logoUrl,
-              title: title,
               size: logoSize,
             ),
             if (showTitle) const SizedBox(width: 14),
@@ -4802,12 +4801,10 @@ class _HeroCard extends StatelessWidget {
 class _BrandLogo extends StatelessWidget {
   const _BrandLogo({
     required this.logoUrl,
-    required this.title,
     this.size = 56,
   });
 
   final String logoUrl;
-  final String title;
   final double size;
 
   @override
